@@ -1,0 +1,536 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f58da4">
+  <title>Happy Birthday, My Loveeyy!</title>
+  <style>
+    :root {
+      --pink: #ef6f91;
+      --deep-pink: #b83e66;
+      --cream: #fffaf7;
+      --ink: #522f3a;
+      --muted: #80626d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.95) 0 4%, transparent 18%),
+        linear-gradient(135deg, #fce0e6 0%, #fff5ef 48%, #e8d8ff 100%);
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      width: 22rem;
+      height: 22rem;
+      border-radius: 50%;
+      filter: blur(2px);
+      opacity: 0.38;
+    }
+
+    body::before {
+      top: -8rem;
+      left: -8rem;
+      background: #ffadc1;
+    }
+
+    body::after {
+      right: -10rem;
+      bottom: -10rem;
+      background: #bba2ed;
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -2rem;
+      color: rgba(216, 90, 126, 0.42);
+      animation: float-up linear forwards;
+    }
+
+    @keyframes float-up {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: min(92%, 680px);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 48px 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .card {
+      width: 100%;
+      padding: 52px 48px 32px;
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      border-radius: 28px;
+      text-align: center;
+      background: rgba(255, 250, 247, 0.82);
+      box-shadow: 0 24px 70px rgba(121, 68, 89, 0.18);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .small-text {
+      margin: 0 0 14px;
+      color: var(--pink);
+      font-family: Arial, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+    }
+
+    h1,
+    h2,
+    h3 {
+      text-wrap: balance;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--deep-pink);
+      font-size: clamp(2.6rem, 9vw, 4.5rem);
+      line-height: 0.95;
+    }
+
+    h2 {
+      margin: 14px 0 24px;
+      font-size: clamp(1.35rem, 5vw, 2rem);
+      font-weight: 500;
+    }
+
+    .photo {
+      width: 190px;
+      height: 190px;
+      margin: 26px auto;
+      padding: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 12px 35px rgba(188, 76, 113, 0.22);
+    }
+
+    .photo img,
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .memory-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      margin: 24px 0 28px;
+    }
+
+    .memory-strip button {
+      width: 100%;
+      height: 72px;
+      padding: 3px;
+      border: 2px solid transparent;
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 5px 14px rgba(121, 68, 89, 0.12);
+    }
+
+    .memory-strip button.active {
+      border-color: var(--pink);
+    }
+
+    .memory-strip img {
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .memory-caption {
+      min-height: 84px;
+      max-width: 510px;
+      margin: -8px auto 26px;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.65;
+      text-wrap: balance;
+      transition: opacity 180ms ease;
+    }
+
+    .photo-placeholder {
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 4.5rem;
+      background: linear-gradient(145deg, #f7a0b5, #bd7ca4);
+    }
+
+    .intro {
+      max-width: 470px;
+      margin: 24px auto 28px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.75;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 15px 28px;
+      color: white;
+      font-family: Arial, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--pink), var(--deep-pink));
+      box-shadow: 0 10px 24px rgba(184, 62, 102, 0.24);
+      cursor: pointer;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(184, 62, 102, 0.32);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button:focus-visible {
+      outline: 3px solid rgba(239, 111, 145, 0.35);
+      outline-offset: 4px;
+    }
+
+    #message {
+      max-height: 0;
+      margin-top: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 900ms ease, opacity 500ms ease, margin 500ms ease;
+    }
+
+    #message.show {
+      max-height: 1000px;
+      margin-top: 34px;
+      opacity: 1;
+    }
+
+    #message h2 {
+      color: var(--deep-pink);
+      font-size: 1.55rem;
+    }
+
+    #message p {
+      margin: 0 auto 16px;
+      max-width: 530px;
+      color: var(--muted);
+      line-height: 1.72;
+    }
+
+    #message h3 {
+      margin: 28px 0 12px;
+      color: var(--deep-pink);
+      font-family: Arial, sans-serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+    }
+
+    footer {
+      margin-top: 38px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(184, 62, 102, 0.12);
+      color: #9a7380;
+      font-size: 0.88rem;
+      font-style: italic;
+    }
+
+    .music-controls {
+      display: flex;
+      justify-content: center;
+      margin: 0 auto 18px;
+    }
+
+    .music-button {
+      padding: 10px 18px;
+      font-size: 0.82rem;
+      background: linear-gradient(135deg, #a98ac8, #80679f);
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        width: min(94%, 680px);
+        padding: 18px 0;
+      }
+
+      .card {
+        padding: 38px 22px 24px;
+        border-radius: 22px;
+      }
+
+      .photo {
+        width: 150px;
+        height: 150px;
+      }
+
+      .memory-strip {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .memory-strip button {
+        height: 82px;
+      }
+
+      .intro,
+      #message p {
+        font-size: 1rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .heart {
+        display: none;
+      }
+
+      #message,
+      button {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+
+  <main class="container">
+    <article class="card">
+      <p class="small-text">A SPECIAL DAY FOR SOMEONE SPECIAL</p>
+
+      <h1>Happy Birthday!</h1>
+      <h2>My Loveeyy ❤️</h2>
+
+      <div class="photo">
+        <img
+          id="birthday-photo"
+          src="images/us-7.png"
+          alt="Us together"
+        >
+      </div>
+
+      <p class="intro">
+        Today is all about you. You deserve all the happiness
+        and love in this world.
+      </p>
+
+      <div class="music-controls">
+        <button id="music-button" class="music-button" type="button" aria-pressed="false">
+          Play "Captivated" ♪
+        </button>
+      </div>
+
+      <audio id="birthday-song" loop autoplay preload="auto">
+        <source src="music/captivated.mp3" type="audio/mpeg">
+      </audio>
+
+      <div class="memory-strip" aria-label="Our photos">
+        <button type="button" class="memory" data-photo="images/us-1.png" data-caption="Every moment with you reminds me how lucky I am. Through every problem, we choose to understand, forgive, and grow together." aria-label="View photo 1">
+          <img src="images/us-1.png" alt="">
+        </button>
+        <button type="button" class="memory" data-photo="images/us-2.png" data-caption="The happiest memories are the simple moments we share. We have cherished every year, every laugh, and every little milestone along the way." aria-label="View photo 2">
+          <img src="images/us-2.png" alt="">
+        </button>
+        <button type="button" class="memory" data-photo="images/us-3.png" data-caption="We keep finding reasons to smile, even when life feels difficult. No matter what comes, I will stand beside you and face it with you." aria-label="View photo 3">
+          <img src="images/us-3.png" alt="">
+        </button>
+        <button type="button" class="memory" data-photo="images/us-4.png" data-caption="Watching you grow has been one of my greatest joys. We learn from our mistakes and become stronger, kinder, and more mature together." aria-label="View photo 4">
+          <img src="images/us-4.png" alt="">
+        </button>
+        <button type="button" class="memory" data-photo="images/us-5.png" data-caption="Our journey has not always been easy, but every challenge has shown me that we are better when we do not face it alone." aria-label="View photo 5">
+          <img src="images/us-5.png" alt="">
+        </button>
+        <button type="button" class="memory" data-photo="images/us-6.png" data-caption="Side by side, we celebrate victories, comfort each other through losses, and make ordinary days feel special." aria-label="View photo 6">
+          <img src="images/us-6.png" alt="">
+        </button>
+        <button type="button" class="memory active" data-photo="images/us-7.png" data-caption="These years with you are a gift I will always cherish. I look forward to watching us grow, overcoming more together, and creating countless new memories." aria-label="View photo 7">
+          <img src="images/us-7.png" alt="">
+        </button>
+      </div>
+
+      <p class="memory-caption" id="memory-caption" aria-live="polite">
+        These years with you are a gift I will always cherish. I look forward to watching us grow, overcoming more together, and creating countless new memories.
+      </p>
+
+      <button id="surprise-button" type="button" aria-expanded="false" aria-controls="message">
+        Open Your Surprise 💌
+      </button>
+
+      <section id="message" aria-live="polite">
+        <h2>To My Wonderful Girl ❤️</h2>
+
+        <p>
+          Happy Birthday, my loveeyy! I just want you to know how much
+          I love and appreciate you.
+        </p>
+
+        <p>
+          Thank you for always understanding me, for giving me courage
+          whenever I'm down, and for making my life better just by
+          being part of it.
+        </p>
+
+        <p>
+          I'm so thankful to have you and to be your boyfriend.
+          You are such a wonderful person, and I hope you never forget
+          how special you are to me.
+        </p>
+
+        <p>
+          Always remember that I'm here for you. Whenever you need
+          someone, I'll listen, understand, encourage, and support you
+          no matter what.
+        </p>
+
+        <h3>I LOVE YOU SO MUCH! ❤️</h3>
+        <p>Forever grateful to have you. 💗</p>
+      </section>
+
+      <footer>
+        Made with love, just for you. 💕
+      </footer>
+    </article>
+  </main>
+
+  <script>
+    const message = document.querySelector("#message");
+    const button = document.querySelector("#surprise-button");
+    const photo = document.querySelector("#birthday-photo");
+    const musicButton = document.querySelector("#music-button");
+    const song = document.querySelector("#birthday-song");
+
+    async function startMusic() {
+      try {
+        await song.play();
+        musicButton.textContent = 'Pause "Captivated" Ⅱ';
+        musicButton.setAttribute("aria-pressed", "true");
+      } catch (error) {
+        musicButton.textContent = 'Tap to Play "Captivated" ♪';
+      }
+    }
+
+    window.addEventListener("load", startMusic);
+    document.addEventListener("pointerdown", () => {
+      if (song.paused) {
+        startMusic();
+      }
+    }, { once: true });
+
+    async function toggleMusic() {
+      if (song.paused) {
+        try {
+          await song.play();
+          musicButton.textContent = 'Pause "Captivated" Ⅱ';
+          musicButton.setAttribute("aria-pressed", "true");
+        } catch (error) {
+          musicButton.textContent = 'Song unavailable — add captivated.mp3';
+        }
+      } else {
+        song.pause();
+        musicButton.textContent = 'Play "Captivated" ♪';
+        musicButton.setAttribute("aria-pressed", "false");
+      }
+    }
+
+    musicButton.addEventListener("click", toggleMusic);
+
+    button.addEventListener("click", () => {
+      const isOpen = message.classList.toggle("show");
+      button.setAttribute("aria-expanded", String(isOpen));
+      button.textContent = isOpen ? "Close Your Surprise 💗" : "Open Your Surprise 💌";
+
+      if (isOpen && song.paused) {
+        toggleMusic();
+      }
+
+      if (isOpen) {
+        window.setTimeout(() => {
+          message.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }, 350);
+      }
+    });
+
+    photo.addEventListener("error", () => {
+      const placeholder = document.createElement("div");
+      placeholder.className = "photo-placeholder";
+      placeholder.setAttribute("aria-label", "A heart for my girlfriend");
+      placeholder.textContent = "♥";
+      photo.replaceWith(placeholder);
+    });
+
+    document.querySelectorAll(".memory").forEach((thumbnail) => {
+      thumbnail.addEventListener("click", () => {
+        document.querySelectorAll(".memory").forEach((item) => item.classList.remove("active"));
+        thumbnail.classList.add("active");
+        photo.src = thumbnail.dataset.photo;
+        document.querySelector("#memory-caption").textContent = thumbnail.dataset.caption;
+      });
+    });
+
+    const hearts = document.querySelector("#hearts");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!reduceMotion) {
+      const heartInterval = window.setInterval(() => {
+        if (document.querySelectorAll(".heart").length > 24) {
+          return;
+        }
+
+        const heart = document.createElement("span");
+        heart.className = "heart";
+        heart.textContent = Math.random() > 0.5 ? "♥" : "❤";
+        heart.style.left = `${Math.random() * 100}%`;
+        heart.style.fontSize = `${12 + Math.random() * 18}px`;
+        heart.style.animationDuration = `${7 + Math.random() * 7}s`;
+        hearts.appendChild(heart);
+
+        heart.addEventListener("animationend", () => heart.remove());
+      }, 650);
+
+      window.addEventListener("pagehide", () => window.clearInterval(heartInterval));
+    }
+  </script>
+</body>
+</html>
